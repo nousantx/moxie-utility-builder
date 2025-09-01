@@ -1,0 +1,63 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      '@nguraijs/core':
+        specifier: ^0.2.0
+        version: 0.2.0
+      '@tenoxui/core':
+        specifier: 3.0.0-alpha.4
+        version: 3.0.0-alpha.4(@tenoxui/moxie@0.7.1)
+      '@tenoxui/plugin-moxie':
+        specifier: 1.0.0-alpha.7
+        version: 1.0.0-alpha.7
+      cssrxp:
+        specifier: ^0.4.0
+        version: 0.4.0
+
+packages:
+
+  '@nguraijs/core@0.2.0':
+    resolution: {integrity: sha512-ko544r/34jmMgX63RfgH1qtF7JNkIucVJgETXmcRia4YTH6FFuoqsD1c4+cRuRqdYJgoO1EudxQSUZd/qZ8Cmw==}
+
+  '@tenoxui/core@3.0.0-alpha.4':
+    resolution: {integrity: sha512-lPtoY2uuogRi0xDbe/MIQ1AhcZY6bZQOuxJOTtoNHfEncuKhQh5Wr0M0T/0XuvrAxZDar2YR68bx15o0UovP+Q==}
+    peerDependencies:
+      '@tenoxui/moxie': '>=0.7.0'
+
+  '@tenoxui/moxie@0.7.1':
+    resolution: {integrity: sha512-lP/1ZnX3W6x9CIFAelvbLdUyjZ+E5jdqr3CgstBf6O4s+oKHSzpuyCK1AtiBroz48D6/SYgzSr6rAgB9dF3MTA==}
+
+  '@tenoxui/plugin-moxie@1.0.0-alpha.7':
+    resolution: {integrity: sha512-kHOkoNT5S/vNfer17NR8hKqlNMuktZYH1/Yy/2v94wQyvDb/mrY6xD5wn2iEo3Smo/JdQ3R93HILnxbskz7Akg==}
+
+  '@tenoxui/types@0.1.2':
+    resolution: {integrity: sha512-Vvmcj5qN9qqEnGjBx3S3fQD3yty2RdMG2qtssQywBdEbX9ast1nuHCe60ML4q3+40Dfz2LMRh4Ny7vzGta5xPA==}
+
+  cssrxp@0.4.0:
+    resolution: {integrity: sha512-b2pb8iMznzORA25MYB1N0HUCS0ejF+e4bnTOgjXMWgRH/kTqHiwT6CGLjAEdFbQ3sxKvu2EXxW5hDtNXjV+knA==}
+
+snapshots:
+
+  '@nguraijs/core@0.2.0': {}
+
+  '@tenoxui/core@3.0.0-alpha.4(@tenoxui/moxie@0.7.1)':
+    dependencies:
+      '@tenoxui/moxie': 0.7.1
+      '@tenoxui/types': 0.1.2
+
+  '@tenoxui/moxie@0.7.1':
+    dependencies:
+      '@tenoxui/types': 0.1.2
+
+  '@tenoxui/plugin-moxie@1.0.0-alpha.7': {}
+
+  '@tenoxui/types@0.1.2': {}
+
+  cssrxp@0.4.0: {}
