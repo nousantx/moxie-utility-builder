@@ -274,8 +274,8 @@ export class UtilityBuilder {
                 return processFraction(currentValue)
               }
               break
-              
-              case 'map':
+
+            case 'map':
               return transform.table[currentValue] || currentValue
               break
 
@@ -284,8 +284,6 @@ export class UtilityBuilder {
                 return transform.customTransform(currentValue, context)
               }
               break
-
-            
           }
 
           return currentValue

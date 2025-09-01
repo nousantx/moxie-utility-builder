@@ -231,8 +231,8 @@ const moxie = {
     !value || (!is.number.test(value) && !is.length.test(value))
       ? null
       : value === '777'
-      ? 'display: flex'
-      : `margin: ${is.number.test(value) ? Number(value) * 0.25 + 'rem' : value}`,
+        ? 'display: flex'
+        : `margin: ${is.number.test(value) ? Number(value) * 0.25 + 'rem' : value}`,
   bg1: init.property('background').build(),
   p2: init
     .property('padding')
