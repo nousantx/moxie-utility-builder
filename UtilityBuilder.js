@@ -297,6 +297,7 @@ export class UtilityBuilder {
       if (currentConfig.conditions.length > 0) {
         for (const { condition, config } of currentConfig.conditions) {
           if (
+            condition ||
             (typeof condition === 'function' && condition(finalValue, processedValue, context)) ||
             (condition instanceof RegExp && condition.test(finalValue)) ||
             (Array.isArray(condition) &&
@@ -305,10 +306,14 @@ export class UtilityBuilder {
                 if (typeof x === 'string') return x === processedValue
               }))
           ) {
+            console.log(condition, config)
             const createReturn = (result) => {
               if (typeof result === 'object') {
                 if (result.rules) {
                   currentConfig.rules = result.rules
+                }
+                if (result.className) {
+                  currentConfig.className = result.className
                 }
                 if (result.property) {
                   currentConfig.property = result.property
@@ -326,6 +331,9 @@ export class UtilityBuilder {
             }
             if (config.transform) {
               createReturn(config.transform(finalValue, context))
+            }
+            if (config.className) {
+              currentConfig.className = config.className
             }
             if (config.rules) {
               currentConfig.rules = config.rules
@@ -353,7 +361,7 @@ export class UtilityBuilder {
             return {
               property: keyProperty,
               value: finalValue,
-              className,
+              className: currentConfig.className || className,
               isImportant: false
             }
           }
@@ -370,7 +378,7 @@ export class UtilityBuilder {
 
         return {
           rules,
-          className,
+          className: currentConfig.className || className,
           isImportant: false
         }
       }
@@ -379,7 +387,7 @@ export class UtilityBuilder {
         rules: currentConfig.rules,
         property: currentConfig.property,
         value: finalValue,
-        className,
+        className: currentConfig.className || className,
         isImportant: false
       }
 

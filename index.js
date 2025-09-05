@@ -225,6 +225,18 @@ const moxie = {
     .when(is.number, (value) => `repeat(${value}, minmax(0, 1fr))`)
     .build(),
 
+  // other grid almost the same..
+
+  gap: init.property('gap').spacing().build(),
+  'gap-y': init.property('row-gap').spacing().build(),
+  'gap-x': init.property('column-gap').spacing().build(),
+
+  'space-x': init
+    .property('marginInline')
+    .spacing()
+    .when(true, { className: { suffix: ' > :not(:last-child)' } })
+    .build(),
+
   /* other */
   bg: [/red|blue/, 'background'],
   m: ({ value }) =>
@@ -313,7 +325,7 @@ const ui = new TenoxUI({
 
 console.dir(
   ui.process(
-    'bg-red m-10 m-10px m-777 hover:bg-blue p2-10px p2-hello bg-yellow p2-10 bg1-red aspect-1/1 aspect-square aspect-[--my-ratio] columns-3 columns-300px columns-auto columns-5xl columns-xl columns break-after-page break-after break-after-avoid-page break-inside-avoid-page block hover:block float-left float-end float-auto float-none object-none object-top object-top-left overflow-hidden top-1/3 top-5 too-4.5 top-1.3 top-40px top-[--45] z-10 z-10px basis-4xl basis-4 basis-2/5 basis-5px flex-row flex-col flex-col-reverse flex-wrap flex-nowrap flex-wrap-reverse flex-1 flex-1/3 flex-[1_1_auto] flex-initial grow grow-3 grow-cx grow-10px order order-first order-none order-4 order--5 grid-cols-4 grid-cols-none grid-cols'
+    'bg-red m-10 m-10px m-777 hover:bg-blue p2-10px p2-hello bg-yellow p2-10 bg1-red aspect-1/1 aspect-square aspect-[--my-ratio] columns-3 columns-300px columns-auto columns-5xl columns-xl columns break-after-page break-after break-after-avoid-page break-inside-avoid-page block hover:block float-left float-end float-auto float-none object-none object-top object-top-left overflow-hidden top-1/3 top-5 too-4.5 top-1.3 top-40px top-[--45] z-10 z-10px basis-4xl basis-4 basis-2/5 basis-5px flex-row flex-col flex-col-reverse flex-wrap flex-nowrap flex-wrap-reverse flex-1 flex-1/3 flex-[1_1_auto] flex-initial grow grow-3 grow-cx grow-10px order order-first order-none order-4 order--5 grid-cols-4 grid-cols-none grid-cols gap-4 gap-1rem gap-(--tenox) space-x-4 space-x-1rem hover:space-x-3.5'
   ),
   { depth: null }
 )
